@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+
+{% block title %}
+My Appointments | MediConnect
+{% endblock %}
+
+{% block content %}
+
+<section class="page-header">
+
+    <div class="container">
+
+        <div class="section-header">
+
+            <h1>My Appointments</h1>
+
+            <p>
+                Track your upcoming consultations and healthcare visits.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<section class="container">
+
+    <div class="appointments-list">
+
+        <div class="appointment-card">
+
+            <h3>Dr. Sarah Johnson</h3>
+
+            <p>Cardiologist</p>
+
+            <p>📅 25 June 2026</p>
+
+            <p>🕙 10:00 AM</p>
+
+            <span class="appointment-status confirmed">
+                Confirmed
+            </span>
+
+        </div>
+
+        <div class="appointment-card">
+
+            <h3>Dr. Priya Sharma</h3>
+
+            <p>Gynecologist</p>
+
+            <p>📅 28 June 2026</p>
+
+            <p>🕓 04:00 PM</p>
+
+            <span class="appointment-status confirmed">
+                Confirmed
+            </span>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

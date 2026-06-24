@@ -1,0 +1,226 @@
+{% extends "base.html" %}
+
+{% block title %}
+Doctors | MediConnect
+{% endblock %}
+
+{% block content %}
+
+<!-- =====================================
+     PAGE HEADER
+===================================== -->
+
+<section class="doctors-hero">
+
+    <div class="container">
+
+        <div class="section-header">
+
+            <h1>Find the Right Doctor</h1>
+
+            <p>
+                Explore experienced healthcare professionals,
+                compare ratings, and book appointments instantly.
+            </p>
+
+        </div>
+
+        <div class="doctor-search-bar">
+
+            <input
+                type="text"
+                id="doctorSearch"
+                placeholder="Search doctor, specialty, hospital..."
+            >
+
+            <button class="btn btn-primary">
+                Search
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================
+     DOCTOR LIST
+===================================== -->
+
+<section class="doctor-directory">
+
+    <div class="container">
+
+        <div class="directory-layout">
+
+            <!-- Filters -->
+
+            <aside class="filter-sidebar">
+
+                <h3>Filters</h3>
+
+                <div class="filter-group">
+
+                    <label>Speciality</label>
+
+                    <select id="specialityFilter">
+
+                        <option value="">All</option>
+
+                        <option value="Cardiologist">Cardiologist</option>
+
+                        <option value="Dermatologist">Dermatologist</option>
+
+                        <option value="Pediatrician">Pediatrician</option>
+
+                        <option value="Gynecologist">Gynecologist</option>
+
+                    </select>
+
+                </div>
+
+                <div class="filter-group">
+
+                    <label>Minimum Rating</label>
+
+                    <select id="ratingFilter">
+
+                        <option value="">Any</option>
+
+                        <option value="4.5">4.5+</option>
+
+                        <option value="4.8">4.8+</option>
+
+                        <option value="5.0">5.0</option>
+
+                    </select>
+
+                </div>
+
+                <div class="filter-group">
+
+                    <label>Experience</label>
+
+                    <select id="experienceFilter">
+
+                        <option value="">Any</option>
+
+                        <option value="5">5+ Years</option>
+
+                        <option value="10">10+ Years</option>
+
+                        <option value="15">15+ Years</option>
+
+                    </select>
+
+                </div>
+
+                <div class="filter-actions">
+                    <button
+                        id="applyFilters"
+                        class="btn btn-primary filter-btn"
+                    >
+                        Apply Filters
+                    </button>
+                    <button
+                        id="resetFilters"
+                        class="btn btn-outline filter-btn"
+                    >
+                        Reset
+                    </button>
+                </div>
+
+            </aside>
+
+            <!-- Doctors -->
+
+            <div class="doctor-list">
+
+                {% for doctor in doctors %}
+
+                <div
+                    class="doctor-list-card"
+                    data-name="{{ doctor.name }}"
+                    data-speciality="{{ doctor.specialization }}"
+                    data-rating="{{ doctor.rating }}"
+                >
+
+                <div class="doctor-list-avatar">
+
+                    <img
+                        src="{{ url_for('static', filename='images/doctors/' + doctor.image) }}"
+                        alt="{{ doctor.name }}"
+                        class="doctor-photo"
+                    >
+
+                </div>
+
+                <div class="doctor-main-info">
+
+                    <h3>{{ doctor.name }}</h3>
+
+                    <span class="doctor-speciality">
+                        {{ doctor.specialization }}
+                    </span>
+
+                    <p>
+                        {{ doctor.experience }} Years Experience
+                    </p>
+
+                    <p>
+                        {{ doctor.hospital }}
+                    </p>
+
+                    <p>
+                        📍 {{ doctor.location }}
+                    </p>
+
+                </div>
+
+                <div class="doctor-rating-area">
+
+                    <span class="rating-badge">
+                        ⭐ {{ doctor.rating }}
+                    </span>
+
+                    <h4>
+                        ₹{{ doctor.fee }}
+                    </h4>
+
+                    <span class="fee-label">
+                        Consultation Fee
+                    </span>
+
+                </div>
+
+                <div class="doctor-actions">
+
+                    <a
+                        href="{{ url_for('doctor_profile', doctor_id=doctor.id) }}"
+                        class="btn btn-outline"
+                    >
+                        View Profile
+                    </a>
+
+                    <a
+                        href="{{ url_for('appointment_page', doctor_id=doctor.id) }}"
+                        class="btn btn-primary"
+                    >
+                        Book Appointment
+                    </a>
+
+                </div>
+
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

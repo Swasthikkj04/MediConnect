@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+```
+<title>
+    {% block title %}MediConnect{% endblock %}
+</title>
+
+<!-- Google Font -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet"
+>
+
+<!-- Main Styles -->
+<link
+    rel="stylesheet"
+    href="{{ url_for('static', filename='css/style.css') }}"
+>
+
+{% block head %}{% endblock %}
+```
+
+</head>
+
+<body>
+
+```
+<!-- ==========================
+     HEADER
+=========================== -->
+
+<header class="header">
+
+    <div class="container">
+
+        <!-- Logo -->
+
+        <a href="{{ url_for('home') }}" class="logo">
+
+            <span class="logo-icon">
+                +
+            </span>
+
+            <span>
+                MediConnect
+            </span>
+
+        </a>
+
+        <!-- Navigation -->
+
+        <nav class="nav">
+
+            <a href="{{ url_for('home') }}">
+                Home
+            </a>
+
+            <a href="{{ url_for('doctors_page') }}">
+                Doctors
+            </a>
+
+            <a href="{{ url_for('specialities') }}">
+                Specialities
+            </a>
+
+            <a href="{{ url_for('hospitals') }}">
+                Hospitals
+            </a>
+
+            <a href="{{ url_for('contact') }}">
+                Contact
+            </a>
+
+        </nav>
+
+        <!-- Actions -->
+
+        <div class="nav-actions">
+
+            <a
+                href="#"
+                class="btn btn-outline"
+            >
+                Login
+            </a>
+
+            <a
+                href="{{ url_for('my_appointments') }}"
+                class="btn btn-primary"
+            >
+                My Appointments
+            </a>
+
+        </div>
+
+    </div>
+
+</header>
+
+<!-- ==========================
+     MAIN CONTENT
+=========================== -->
+
+<main>
+    {% block content %}
+    {% endblock %}
+</main>
+
+<!-- ==========================
+     FOOTER
+=========================== -->
+
+<footer class="footer">
+
+    <div class="container footer-content">
+
+        <div>
+
+            <h3>MediConnect</h3>
+
+            <p>
+                Discover trusted healthcare professionals,
+                compare doctors and book appointments
+                effortlessly.
+            </p>
+
+        </div>
+
+        <div>
+
+            <h4>Quick Links</h4>
+
+            <ul>
+
+                <li>
+                    <a href="{{ url_for('home') }}">
+                        Home
+                    </a>
+                </li>
+
+                <li>
+                    <a href="{{ url_for('doctors_page') }}">
+                        Doctors
+                    </a>
+                </li>
+
+            </ul>
+
+        </div>
+
+        <div>
+
+            <h4>Support</h4>
+
+            <ul>
+
+                <li>Email Support</li>
+
+                <li>Help Center</li>
+
+                <li>Privacy Policy</li>
+
+            </ul>
+
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        © 2026 MediConnect. All rights reserved.
+    </div>
+
+</footer>
+
+<!-- Scripts -->
+
+<script
+    src="{{ url_for('static', filename='js/main.js') }}"
+></script>
+
+{% block scripts %}
+{% endblock %}
+```
+
+</body>
+</html>

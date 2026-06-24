@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+
+{% block title %}
+Appointment Confirmed | MediConnect
+{% endblock %}
+
+{% block content %}
+
+<section class="confirmation-section">
+
+    <div class="container">
+
+        <div class="confirmation-card">
+
+            <div class="success-icon">
+                ✓
+            </div>
+
+            <h1>
+                Appointment Confirmed
+            </h1>
+
+            <p>
+                Your appointment request has been successfully submitted.
+                Our healthcare team will contact you shortly with
+                confirmation details.
+            </p>
+
+            <div class="confirmation-info">
+
+                <div class="info-item">
+                    <strong>Status</strong>
+                    <span>Confirmed</span>
+                </div>
+
+                <div class="info-item">
+                    <strong>Booking Type</strong>
+                    <span>In-Person Consultation</span>
+                </div>
+
+                <div class="info-item">
+                    <strong>Reference</strong>
+                    <span>#MC2026A001</span>
+                </div>
+
+            </div>
+
+            <div class="confirmation-actions">
+
+                <a
+                    href="{{ url_for('doctors_page') }}"
+                    class="btn btn-outline"
+                >
+                    Browse Doctors
+                </a>
+
+                <a
+                    href="{{ url_for('home') }}"
+                    class="btn btn-primary"
+                >
+                    Back to Home
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

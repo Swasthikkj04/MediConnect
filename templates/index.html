@@ -1,0 +1,247 @@
+{% extends "base.html" %}
+
+{% block title %}
+MediConnect | Find Trusted Doctors & Book Appointments
+{% endblock %}
+
+{% block content %}
+
+<!-- =======================================
+     HERO SECTION
+======================================= -->
+
+<section class="hero">
+    <div class="container hero-grid">
+
+        <div class="hero-content">
+
+            <span class="hero-badge">
+                Trusted by 50,000+ Patients
+            </span>
+
+            <h1>
+                Find the Right Doctor,
+                Anytime, Anywhere.
+            </h1>
+
+            <p>
+                Discover verified healthcare professionals,
+                compare experience and ratings,
+                and book appointments in minutes.
+            </p>
+
+            <div class="hero-search">
+
+                <input
+                    type="text"
+                    placeholder="Search doctors, specialties, hospitals..."
+                >
+
+                <a href="{{ url_for('doctors_page') }}"
+                   class="btn btn-primary">
+                    Search Doctors
+                </a>
+
+            </div>
+
+        </div>
+
+        <div class="hero-image">
+
+            <div class="hero-card">
+                <h3>24/7 Healthcare Access</h3>
+                <p>
+                    Connect with specialists across
+                    multiple disciplines.
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+
+<!-- =======================================
+     STATS
+======================================= -->
+
+<section class="stats-section">
+
+    <div class="container stats-grid">
+
+        <div class="stat-card">
+            <h2>500+</h2>
+            <p>Verified Doctors</p>
+        </div>
+
+        <div class="stat-card">
+            <h2>100+</h2>
+            <p>Partner Hospitals</p>
+        </div>
+
+        <div class="stat-card">
+            <h2>50K+</h2>
+            <p>Patients Served</p>
+        </div>
+
+        <div class="stat-card">
+            <h2>98%</h2>
+            <p>Patient Satisfaction</p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =======================================
+     SPECIALTIES
+======================================= -->
+
+<section>
+
+    <div class="container">
+
+        <div class="section-header">
+
+            <h2>Browse by Specialty</h2>
+
+            <p>
+                Connect with top healthcare professionals
+                across various medical specialties.
+            </p>
+
+        </div>
+
+        <div class="specialty-grid">
+
+            <div class="specialty-card">
+                ❤️ Cardiology
+            </div>
+
+            <div class="specialty-card">
+                🧒 Pediatrics
+            </div>
+
+            <div class="specialty-card">
+                🩺 General Medicine
+            </div>
+
+            <div class="specialty-card">
+                🧠 Neurology
+            </div>
+
+            <div class="specialty-card">
+                🦴 Orthopedics
+            </div>
+
+            <div class="specialty-card">
+                🌸 Gynecology
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =======================================
+     FEATURED DOCTORS
+======================================= -->
+
+<section class="featured-section">
+
+    <div class="container">
+
+        <div class="section-header">
+
+            <h2>Featured Doctors</h2>
+
+            <p>
+                Experienced healthcare professionals
+                trusted by thousands of patients.
+            </p>
+
+        </div>
+
+        <div class="doctor-grid">
+
+            {% for doctor in featured_doctors %}
+
+            <div class="doctor-card">
+
+                <div class="doctor-card-avatar">
+                    <img
+                        src="{{ url_for('static', filename='images/doctors/' + doctor.image) }}"
+                        alt="{{ doctor.name }}"
+                        class="doctor-card-photo"
+                    >
+                </div>
+
+                <h3>{{ doctor.name }}</h3>
+
+                <span class="speciality">
+                    {{ doctor.specialization }}
+                </span>
+
+                <p>
+                    {{ doctor.experience }} Years Experience
+                </p>
+
+                <p>
+                    ⭐ {{ doctor.rating }}
+                </p>
+
+                <a
+                    href="{{ url_for('doctor_profile', doctor_id=doctor.id) }}"
+                    class="btn btn-primary"
+                >
+                    View Profile
+                </a>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =======================================
+     CTA
+======================================= -->
+
+<section class="cta-section">
+
+    <div class="container">
+
+        <div class="cta-card">
+
+            <h2>
+                Ready to Book Your Appointment?
+            </h2>
+
+            <p>
+                Explore top-rated doctors and
+                schedule consultations effortlessly.
+            </p>
+
+            <a
+                href="{{ url_for('doctors_page') }}"
+                class="btn btn-primary"
+            >
+                Find Doctors
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

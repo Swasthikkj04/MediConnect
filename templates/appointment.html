@@ -1,0 +1,148 @@
+{% extends "base.html" %}
+
+{% block title %}
+Book Appointment | MediConnect
+{% endblock %}
+
+{% block content %}
+
+<section class="appointment-section">
+
+    <div class="container">
+
+        <div class="appointment-grid">
+
+            <!-- Doctor Summary -->
+
+            <div class="appointment-doctor-card">
+
+                <div class="doctor-avatar-large">
+                    <img
+                        src="{{ url_for('static', filename='images/doctors/' + doctor.image) }}"
+                        alt="{{ doctor.name }}"
+                        class="appointment-doctor-photo"
+                    >
+                </div>
+
+                <h2>{{ doctor.name }}</h2>
+
+                <p class="doctor-speciality">
+                    {{ doctor.specialization }}
+                </p>
+
+                <div class="appointment-meta">
+
+                    <p>⭐ {{ doctor.rating }}</p>
+
+                    <p>{{ doctor.experience }} Years Experience</p>
+
+                    <p>{{ doctor.hospital }}</p>
+
+                    <p>📍 {{ doctor.location }}</p>
+
+                </div>
+
+                <div class="appointment-fee">
+                    ₹{{ doctor.fee }}
+                </div>
+
+                <span>Consultation Fee</span>
+
+            </div>
+
+            <!-- Booking Form -->
+
+            <div class="appointment-form-card">
+
+                <h2>Book Appointment</h2>
+
+                <form action="{{ url_for('confirmation_page') }}"
+                      method="GET">
+
+                    <div class="form-group">
+
+                        <label>Full Name</label>
+
+                        <input
+                            type="text"
+                            placeholder="Enter patient name"
+                            required
+                        >
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label>Email Address</label>
+
+                        <input
+                            type="email"
+                            placeholder="Enter email"
+                            required
+                        >
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label>Phone Number</label>
+
+                        <input
+                            type="tel"
+                            placeholder="Enter phone number"
+                            required
+                        >
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label>Appointment Date</label>
+
+                        <input
+                            type="date"
+                            required
+                        >
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label>Select Time Slot</label>
+
+                        <select required>
+
+                            <option value="">
+                                Choose a slot
+                            </option>
+
+                            {% for slot in doctor.availability %}
+
+                            <option>
+                                {{ slot }}
+                            </option>
+
+                            {% endfor %}
+
+                        </select>
+
+                    </div>
+
+                    <button
+                        type="submit"
+                        class="btn btn-primary booking-btn"
+                    >
+                        Confirm Appointment
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

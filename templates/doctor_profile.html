@@ -1,0 +1,165 @@
+{% extends "base.html" %}
+
+{% block title %}
+{{ doctor.name }} | MediConnect
+{% endblock %}
+
+{% block content %}
+
+<section class="doctor-profile-section">
+
+    <div class="container">
+
+        <div class="doctor-profile-card">
+
+            <!-- Doctor Avatar -->
+
+            <div class="profile-avatar">
+                <img
+                    src="{{ url_for('static', filename='images/doctors/' + doctor.image) }}"
+                    alt="{{ doctor.name }}"
+                    class="profile-photo"
+                >
+            </div>
+
+            <!-- Doctor Info -->
+
+            <div class="profile-details">
+                <h1>{{ doctor.name }}</h1>
+
+                <span class="profile-speciality">
+                    {{ doctor.specialization }}
+                </span>
+
+                <div class="profile-meta">
+                    <span>⭐ {{ doctor.rating }}</span>
+                    <span>
+                        {{ doctor.experience }} Years Experience
+                    </span>
+                    <span>
+                        📍 {{ doctor.location }}
+                    </span>
+                </div>
+
+                <p class="profile-hospital">
+                    {{ doctor.hospital }}
+                </p>
+            </div>
+
+            <!-- Booking Box -->
+
+            <div class="booking-summary">
+
+                <h2>₹{{ doctor.fee }}</h2>
+
+                <p>Consultation Fee</p>
+
+                <a
+                    href="{{ url_for('appointment_page', doctor_id=doctor.id) }}"
+                    class="btn btn-primary"
+                >
+                    Book Appointment
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================
+     ABOUT
+===================================== -->
+
+<section>
+
+    <div class="container">
+
+        <div class="profile-content-grid">
+
+            <!-- LEFT -->
+
+            <div>
+
+                <div class="content-card">
+
+                    <h2>About Doctor</h2>
+
+                    <p>
+                        {{ doctor.about }}
+                    </p>
+
+                </div>
+
+                <div class="content-card">
+
+                    <h2>Education</h2>
+
+                    <ul class="profile-list">
+                        {% for item in doctor.education %}
+                            <li>{{ item }}</li>
+                        {% endfor %}
+                    </ul>
+
+                </div>
+
+                <div class="content-card">
+
+                    <h2>Languages</h2>
+
+                    <div class="tag-container">
+                        {% for language in doctor.languages %}
+                            <span class="tag">
+                                {{ language }}
+                            </span>
+                        {% endfor %}
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- RIGHT -->
+
+            <div>
+
+                <div class="content-card">
+
+                    <h2>Available Slots</h2>
+
+                    <div class="slot-grid">
+                        {% for slot in doctor.availability %}
+                            <div class="slot">
+                                {{ slot }}
+                            </div>
+                        {% endfor %}
+                    </div>
+
+                </div>
+
+                <div class="content-card">
+
+                    <h2>Practice Information</h2>
+
+                    <p>
+                        {{ doctor.hospital }}
+                    </p>
+
+                    <p>
+                        {{ doctor.location }}
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}
